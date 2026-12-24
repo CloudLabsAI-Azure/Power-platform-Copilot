@@ -63,72 +63,57 @@ In this lab, you will work with several key components:
 
 Welcome to the **Power Platform Copilot** workshop! In this hands-on lab, you'll use Copilot in Power Apps to build an app, automate showing approvals with Power Automate, create a weather agent in Microsoft Copilot Studio, explore a flow built from a template, and share a cloud flow. Follow the step-by-step instructions to gain practical experience with Microsoft Power Platform and Copilot.
 
-### 🖥️ Accessing Your Lab Environment
+### Accessing Your Lab Environment
 
 After the environment is set up, your browser loads a virtual machine (VM) on the left and the lab guide on the right. Use the virtual machine throughout the workshop to perform the lab. You can use the page numbers at the bottom of the lab guide to switch between modules.
 
    ![Screenshot of the lab page with the virtual machine on the left and the lab guide on the right highlighted](../Media/GS-v2-01.png)
 
-### 🧭 Virtual Machine & Lab Guide
+### Virtual Machine & Lab Guide
 
 Your virtual machine is your workhorse throughout the workshop. The lab guide is your roadmap to success.
 
-### 🔎 Exploring Your Lab Resources
+### Exploring Your Lab Resources
 
 To get a better understanding of your lab resources and credentials, navigate to the **Environment** details tab.
 
-   ![Screenshot of the Environment tab with the lab credentials](../Media/env-1.png)
+   ![Screenshot of the Environment tab with the lab credentials](../Media/GS-v2-environment.png)
 
-   > **Note:** The **Temporary Access Pass** on the **Environment** tab is a time-limited code that you use instead of a password when you sign in.
+### Lab Guide Toolbar
 
-### 🧰 Lab Guide Toolbar
-
-The toolbar at the top of the lab guide gives you quick access to helpful tools:
-
-- **Outline**: View the structure of the lab guide and jump directly to any section.
-- **Search (Ctrl+K)**: Search the lab guide for keywords, steps, or resource names.
-- **My values**: Quickly view the lab-specific values (such as usernames and IDs) used in the instructions.
-- **Reading preferences**: Customize how the lab guide is displayed for comfortable reading.
-- **Keyboard shortcuts**: View the available shortcuts to navigate the lab faster.
+The toolbar at the top of the lab guide lets you open the outline, search the guide, see your lab values, change reading preferences, and view keyboard shortcuts.
 
    ![Animation of the lab guide toolbar that shows Outline, Search, My values, Reading preferences, and Keyboard shortcuts in turn](../Media/GS-v2-guide-toolbar.gif)
 
-### 🎛️ Top Bar Controls
+### Top Bar Controls
 
-The bar at the top of the lab environment shows the remaining lab time and provides the following controls:
-
-- **Text size (A ↕)**: Zoom the lab guide text in or out.
-- **Layout**: Change where the lab guide is placed relative to the virtual machine (for example, **Guide in a new window**).
-- **Help**: Access help resources for the lab environment.
-- **Reload Instance**: Reload your lab instance if the virtual machine becomes unresponsive.
-- **Language**: Change the display language of the lab interface (available under **More** on smaller screens).
+The bar at the top of the lab environment shows the remaining lab time and lets you change the text size and layout, get help, reload the instance, or change the language.
 
    ![Animation of the lab page toolbar that shows the timer, Text size, Layout, Help, Reload Instance, and More in turn](../Media/GS-v2-lab-toolbar.gif)
 
-### 💻 Virtual Machine Toolbar
+### Virtual Machine Toolbar
 
-Select the arrow at the top of the virtual machine to open its toolbar:
-
-- **Clipboard**: Copy text to and from the virtual machine.
-- **Keys**: Send keyboard shortcuts, such as **Ctrl+Alt+Del**, to the virtual machine.
-- **Display size**: Change the resolution of the virtual machine display.
-- **Reconnect**: Reconnect to the virtual machine if the session drops.
-- **Full screen**: Open the virtual machine in full screen.
-- **Power**: Restart the virtual machine.
+Select the arrow at the top of the virtual machine to open its toolbar, where you can use the clipboard, send keys such as **Ctrl+Alt+Del**, change the display size, reconnect, go full screen, or restart the virtual machine.
 
    ![Animation of the virtual machine toolbar that shows Clipboard, Keys, Ctrl+Alt+Del, display size, Reconnect, Full screen, and Power in turn](../Media/GS-v2-vm-toolbar.gif)
 
-### 🔄 Managing Your Virtual Machine
+### Managing Your Virtual Machine
 
 Feel free to **Start, Restart, or Stop (2)** your virtual machine as needed from the **Resources (1)** tab. Your experience is in your hands!
 
    ![Screenshot of the Resources tab with the virtual machine actions highlighted](../Media/GS-v2-03.png)
 
-### 📕 Collapse the Lab Guide
+### Collapse the Lab Guide
 
-To get more space for your virtual machine, select the **Collapse (>>)** icon in the top-right corner of the lab guide. The lab guide pane is minimized and the virtual machine expands to fill the window. Select the icon again to bring the lab guide back.
+To get more space for your virtual machine, select the **Hide guide (>>)** icon in the top-right corner of the lab guide. The virtual machine expands to fill the space. To bring the lab guide back, select the **Guide** (book) icon on the right edge of the page.
 
-   ![Screenshot of the lab guide with the Collapse icon highlighted](../Media/GS-v2-collapse.gif)
+   ![Animation that shows the lab guide open, hidden with the Hide guide icon, and opened again with the Guide icon](../Media/GS-v2-collapse.gif)
+
+### Resize the Virtual Machine View
+
+Use the **slider (three vertical dots)** located between the **Virtual Machine** and the **Lab Guide** panes to adjust the display size, allowing you to customize the layout based on your preference.
+
+   ![Animation that shows the slider dragged left to widen the lab guide, and dragged right to widen the virtual machine](../Media/GS-v2-resize.gif)
 
 ## 🔐 Sign in with Your Lab Account
 
