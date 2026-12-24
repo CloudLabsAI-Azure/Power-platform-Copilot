@@ -67,7 +67,7 @@ Welcome to the **Power Platform Copilot** workshop! In this hands-on lab, you'll
 
 After the environment is set up, your browser loads a virtual machine (VM) on the left and the lab guide on the right. Use the virtual machine throughout the workshop to perform the lab. You can use the page numbers at the bottom of the lab guide to switch between modules.
 
-   ![Screenshot of the lab page with the virtual machine on the left and the lab guide on the right, with the Guide tab highlighted](../Media/GS-v2-01.png)
+   ![Screenshot of the lab page with the virtual machine on the left and the lab guide on the right highlighted](../Media/GS-v2-01.png)
 
 ### 🧭 Virtual Machine & Lab Guide
 
@@ -126,15 +126,9 @@ Feel free to **Start, Restart, or Stop (2)** your virtual machine as needed from
 
 ### 📕 Collapse the Lab Guide
 
-To get more space for your virtual machine, select the **Hide guide (>>)** icon in the top-right corner of the lab guide. The virtual machine expands to fill the space. To bring the lab guide back, select the **Guide** (book) icon on the right edge of the page.
+To get more space for your virtual machine, select the **Collapse (>>)** icon in the top-right corner of the lab guide. The lab guide pane is minimized and the virtual machine expands to fill the window. Select the icon again to bring the lab guide back.
 
-   ![Animation that shows the lab guide open, hidden with the Hide guide icon, and opened again with the Guide icon](../Media/GS-v2-collapse.gif)
-
-### ↔️ Resize the Virtual Machine View
-
-Use the **slider (three vertical dots)** located between the **Virtual Machine** and the **Lab Guide** panes to adjust the display size, allowing you to customize the layout based on your preference.
-
-   ![Animation that shows the slider dragged left to widen the lab guide, and dragged right to widen the virtual machine](../Media/GS-v2-resize.gif)
+   ![Screenshot of the lab guide with the Collapse icon highlighted](../Media/GS-v2-collapse.gif)
 
 ## 🔐 Sign in with Your Lab Account
 
