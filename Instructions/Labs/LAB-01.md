@@ -14,7 +14,7 @@ In this lab, you will complete the following tasks:
 
 ### Task 1: Create a Power Platform environment
 
-In this task, you'll create a new Power Platform environment with a Dataverse data store to support app development. You'll set the essential details and review the environment settings.
+In this task, you'll create a new Power Platform environment with a Dataverse data store to support app development. An **environment** is a separate space that holds your apps, flows, and data. **Dataverse** is the Microsoft database that stores the tables your apps use. You'll set the essential details and review the environment settings.
 
 1. Open a new browser tab and navigate to the Power Platform admin center by copying and pasting the following link:
 
@@ -36,7 +36,17 @@ In this task, you'll create a new Power Platform environment with a Dataverse da
 
    > **Note:** Your lab account signs in with a Temporary Access Pass instead of a password, so no multifactor authentication setup is needed. If you see a **Stay signed in?** prompt, select **No**.
 
-1. In the left navigation, select **Manage (1)**, select **Environments (2)**, and then select **+ New (3)** on the toolbar.
+1. If the **Explore Power Platform Inventory** tip appears, select the **X** to close it.
+
+   ![Screenshot of the Explore Power Platform Inventory tip with the close button highlighted](../Media/L1T1S3-2.png)
+
+   > **Note:** If the **New announcements since your last visit** message also appears, close it in the same way. These messages appear only the first time you open the admin center.
+
+1. In the left navigation, select **Manage (1)**.
+
+1. In the **Manage** menu, select **Environments (2)**.
+
+1. On the toolbar, select **+ New (3)**.
 
    ![Screenshot of the Power Platform admin center with Manage, Environments, and New highlighted](../Media/L1T1S4.png)
 
@@ -44,21 +54,29 @@ In this task, you'll create a new Power Platform environment with a Dataverse da
 
    - **Type:** Leave **Sandbox (1)** selected
    - **Macro Region Geography:** Select **North America (2)**
-   - **Name:** Enter **Copilot (3)**
+   - **Name:** Delete the suggested name, and then enter **Copilot (3)**
 
      ![Screenshot of the New environment pane with Type, Macro Region Geography, and Name highlighted](../Media/L1T1S5.png)
 
-1. Scroll down in the pane, expand **Change default settings (1)**, set **Add a Dataverse data store?** to **Yes (2)**, keep all other settings unchanged, and then select **Next (3)**.
+1. Scroll down in the pane, and then expand **Change default settings (1)**.
+
+1. Set **Add a Dataverse data store?** to **Yes (2)**. Keep all other settings unchanged.
+
+1. Select **Next (3)**.
 
    ![Screenshot of the Change default settings section with the Dataverse toggle set to Yes and Next highlighted](../Media/L1T1S6.png)
 
    > **Note:** The **Save** button changes to **Next** after you turn on the Dataverse data store.
 
-1. In the **Add Dataverse** pane, keep **English (United States)** as the **Language** and **USD ($)** as the **Currency**. Under **Security group**, select **+ Select**.
+1. In the **Add Dataverse** pane, keep **English (United States)** as the **Language** and **USD ($)** as the **Currency**.
+
+1. Under **Security group**, select **+ Select**. A **security group** limits who can open the environment.
 
    ![Screenshot of the Add Dataverse pane with the Select option under Security group highlighted](../Media/L1T1S7.png)
 
-1. In the **Edit security group** pane, under **Open access**, select **None (1)**, and then select **Done (2)**.
+1. In the **Edit security group** pane, under **Open access**, select **None (1)**. This lets everyone in your lab tenant use the environment.
+
+1. Select **Done (2)**.
 
    ![Screenshot of the Edit security group pane with None and Done highlighted](../Media/L1T1S8.png)
 
@@ -74,7 +92,9 @@ In this task, you'll create a new Power Platform environment with a Dataverse da
 
    > **Note:** The environment takes a few minutes to provision. Select **Refresh** on the toolbar to update the list.
 
-1. When the state of the **Copilot** environment changes to **Ready**, select the **More actions (...) (1)** icon next to the environment name, and then select **Settings (2)**.
+1. When the state of the **Copilot** environment changes to **Ready**, select the **More actions (...) (1)** icon next to the environment name.
+
+1. In the menu, select **Settings (2)**.
 
    ![Screenshot of the Copilot environment more actions menu with Settings highlighted](../Media/L1T1S11-1.png)
 
@@ -86,99 +106,147 @@ In this task, you'll create a new Power Platform environment with a Dataverse da
 
 ### Task 2: Create an app with Copilot
 
-In this task, you'll use Copilot in Power Apps to describe your data, generate a Dataverse table, refine the table with natural language prompts, and then create a canvas app from it.
+In this task, you'll use Copilot in Power Apps to describe your data, generate a Dataverse table, refine the table with natural language prompts, and then create a canvas app from it. A **prompt** is an instruction that you write in everyday language. A **canvas app** is an app whose screens you design by placing items on a page.
 
 1. Open a new browser tab and navigate to [https://make.powerapps.com](https://make.powerapps.com) to open Power Apps.
 
-1. If the **Welcome to Power Apps** dialog appears, keep **United States (1)** as the country or region, and then select **Get started (2)**.
+1. If the **Welcome to Power Apps** dialog appears, keep **United States (1)** as the country or region.
+
+1. Select **Get started (2)**.
 
    ![Screenshot of the Welcome to Power Apps dialog with the country field and Get started highlighted](../Media/L1T2S2.png)
 
    > **Note:** This dialog appears only the first time you open Power Apps.
 
-1. Power Apps opens in the default environment. In the upper-right corner, select **Environment (1)**, and then in the **Select environment** pane, select **Copilot (2)**.
+1. Power Apps opens in the default environment. In the upper-right corner, select **Environment (1)**.
+
+1. In the **Select environment** pane, select **Copilot (2)**.
 
    ![Screenshot of the Select environment pane with the environment picker and the Copilot environment highlighted](../Media/L1T2S3.png)
 
-1. From the left navigation menu, select **Apps (1)**. On the toolbar, open the **+ New app (2)** drop-down, and then select **Start with data (3)**.
+1. From the left navigation menu, select **Apps (1)**.
+
+1. On the toolbar, open the **+ New app (2)** drop-down.
+
+1. Select **Start with data (3)**.
 
    ![Screenshot of the Apps page with Apps, New app, and Start with data highlighted](../Media/L1T2S4.png)
 
-1. On the **Start with data** page, under **Describe the data for your app**, enter the following prompt **(1)**, and then select the **Send (2)** button.
+1. On the **Start with data** page, under **Describe the data for your app**, enter the following prompt **(1)**.
 
    ```
-   build an app to manage real estate showings
+   build an app to manage real estate showings using one table named RealEstateShowing with these columns: Showing Name, Property Address, Showing Date, Agent Email, Price, and Is Confirmed (yes/no)
    ```
+
+1. This prompt tells Copilot what the app is for and exactly which table and columns to create. Naming them keeps your table the same as the one that later steps and Module 2 use.
+
+1. Select the **Send (2)** button, and then wait for Copilot to create the table. This can take about 30 seconds.
 
    ![Screenshot of the Describe the data for your app prompt box with the prompt and the Send button highlighted](../Media/L1T2S5.png)
 
-1. Copilot generates four related tables: **Showing**, **Client**, **Agent**, and **Property**. This lab needs a single table that holds all the showing details. In the **Copilot** pane, below the list of tables, select the **Table options** icon.
+   **Expected Outcome:** The **Create new tables** page opens. It shows one table named **RealEstateShowing**, and the **Copilot** pane says that the table was created with sample data.
 
-   ![Screenshot of the generated tables and the Copilot pane with the Table options icon highlighted](../Media/L1T2S6.png)
-
-1. Under **Table options**, select **One table (1)**, and then select **Apply (2)**.
-
-   ![Screenshot of the Table options menu with One table and Apply highlighted](../Media/L1T2S7.png)
-
-1. Copilot replaces the four tables with a single **RealEstateShowing** table. Review the columns that Copilot created.
+1. Review the table. Confirm that its name is **RealEstateShowing** and that it has the columns **Showing Name**, **Property Address**, **Showing Date**, **Agent Email**, **Price**, and **Is Confirmed**.
 
    ![Screenshot of the RealEstateShowing table generated by Copilot](../Media/L1T2S8.png)
 
-   > **Note:** The columns and data that Copilot generates might differ slightly from the screenshots in this lab.
+   > **Note:** Copilot can create different results each time, so the sample data and the wording of its replies might differ from the screenshots in this lab. If the table name or columns are different, select **Back**, select **Leave and discard table**, and then enter the prompt again.
 
-1. In the text box at the bottom of the **Copilot** pane, enter the following prompt, and then select the **Send** button.
+   > **Note:** If Copilot creates several tables instead of one, select the **Table options** icon in the **Copilot** pane, select **One table**, and then select **Apply**. Then, check the table name and columns again.
+
+1. In the text box at the bottom of the **Copilot** pane, enter the following prompt.
 
    ```
    add a column to the RealEstateShowing table to track client full name
    ```
 
+1. This prompt adds one column to your table, so that each showing can store the client's full name.
+
+1. Select the **Send** button, and then wait for Copilot to respond.
+
    ![Screenshot of the Copilot response and the new Client Full Name column highlighted](../Media/L1T2S9.png)
 
-   > **Note:** Always include the table name in your prompts. If you leave it out, Copilot replies **Please reenter the query and ensure the relevant table names are also specified.**
+   **Expected Outcome:** Copilot confirms the change, and **Client Full Name** appears at the bottom of the column list on the table card.
 
-1. Enter the following prompt, and then select the **Send** button.
+   > **Note:** Always include the table name in your prompts. If you leave it out, Copilot might ask you to enter the prompt again with the table name.
+
+1. In the text box at the bottom of the **Copilot** pane, enter the following prompt.
 
    ```
    add a column to the RealEstateShowing table to track client email
    ```
 
+1. This prompt adds a column for the client's email address. The flow that you build in Module 2 uses it to email the client.
+
+1. Select the **Send** button, and then wait for Copilot to respond.
+
    ![Screenshot of the Copilot response and the new Client Email column highlighted](../Media/L1T2S10.png)
 
-1. The table doesn't have a status column yet. Enter the following prompt to add a choice column with a **Completed** option, and then select the **Send** button.
+   **Expected Outcome:** Copilot confirms the change, and **Client Email** appears in the column list.
+
+1. In the text box at the bottom of the **Copilot** pane, enter the following prompt.
 
    ```
    add a Status choice column to the RealEstateShowing table with the options Scheduled, Completed, and Canceled
    ```
 
+1. This prompt adds a **choice column**, which is a column where people pick a value from a fixed list instead of typing it. Here, the list shows the stage of each showing.
+
+1. Select the **Send** button, and then wait for Copilot to respond.
+
    ![Screenshot of the Copilot response and the new Status column highlighted](../Media/L1T2S11.png)
 
-1. Enter the following prompt to add sample data, and then select the **Send** button.
+   **Expected Outcome:** Copilot confirms the change, and **Status** appears in the column list.
+
+   > **Note:** If Copilot adds a column named **Status 2**, your table already had a **Status** column. Select **Undo** in the Copilot reply, and then create the table again with the first prompt in this task.
+
+1. In the text box at the bottom of the **Copilot** pane, enter the following prompt.
 
    ```
    add 5 more rows of data to the RealEstateShowing table
    ```
 
+1. This prompt asks Copilot to make up five more example showings, so that your app has data to display.
+
+1. Select the **Send** button, and then wait for Copilot to respond.
+
    ![Screenshot of the Copilot response confirming that five rows were added](../Media/L1T2S12.png)
 
-1. Enter the following prompt, and then select the **Send** button.
+   **Expected Outcome:** Copilot confirms that five rows were added. The table card doesn't change, because it lists columns and not rows.
+
+1. In the text box at the bottom of the **Copilot** pane, enter the following prompt.
 
    ```
    add a column to the RealEstateShowing table to track client address
    ```
 
+1. This prompt adds a column for the client's address, which you'll show in the app in Task 3.
+
+1. Select the **Send** button, and then wait for Copilot to respond.
+
    ![Screenshot of the Copilot response and the new Client Address column highlighted](../Media/L1T2S13.png)
 
-1. Enter the following prompt, and then select the **Send** button.
+   **Expected Outcome:** Copilot confirms the change, and **Client Address** appears in the column list.
+
+1. In the text box at the bottom of the **Copilot** pane, enter the following prompt.
 
    ```
    add a column to the RealEstateShowing table to track an ID for each showing
    ```
 
+1. This prompt adds a column for a short code that identifies each showing.
+
+1. Select the **Send** button, and then wait for Copilot to respond.
+
    ![Screenshot of the Copilot response and the new ID column highlighted](../Media/L1T2S14.png)
 
-   > **Note:** Copilot chooses the name of the ID column, for example **Showing Reference ID**. Note the name, because you'll use this column in Task 3.
+   **Expected Outcome:** Copilot confirms the change, and a new ID column appears at the end of the column list.
 
-1. On the **RealEstateShowing** table card, select the **More options (...) (1)** icon, and then select **View data (2)**.
+   > **Note:** Copilot chooses the name of the ID column, for example **Showing ID** or **Showing Reference ID**. Note the name, because you'll use this column in Task 3.
+
+1. On the **RealEstateShowing** table card, select the **More options (...) (1)** icon.
+
+1. In the menu, select **View data (2)**.
 
    ![Screenshot of the RealEstateShowing table menu with View data highlighted](../Media/L1T2S15.png)
 
@@ -202,11 +270,17 @@ In this task, you'll use Copilot in Power Apps to describe your data, generate a
 
    > **Note:** If the **Welcome to Power Apps Studio** dialog appears, select **Skip**.
 
+   > **Note:** If a **Copilot** pane covers the right side of the page, select the **X** in its upper-right corner to close it. You don't need it in Task 3.
+
 ### Task 3: Edit and test the app
 
-In this task, you'll change what the gallery and form display, test the app by adding a new showing, and then save the app.
+In this task, you'll change what the gallery and form display, test the app by adding a new showing, and then save the app. The **gallery** is the list of showings on the left side of the app. The **form** on the right shows the details of the selected showing. A **formula** is a short instruction, similar to one in Excel, that tells an item what to show.
 
-1. In the **Tree view** pane, expand **RealEstateShowings screen** > **ScreenContainer1** > **BodyContainer1** > **SidebarContainer1** > **RecordsGallery1 (1)**, and then select **Title1 (2)**. Make sure that **Text** is selected in the property list, and then replace the formula in the formula bar with **ThisItem.'Client Address' (3)**.
+1. In the **Tree view** pane, expand **RealEstateShowings screen** > **ScreenContainer1** > **BodyContainer1** > **SidebarContainer1** > **RecordsGallery1 (1)**.
+
+1. Select **Title1 (2)**. Make sure that **Text** is selected in the property list to the left of the formula bar.
+
+1. In the formula bar, replace the formula with the following one **(3)**. It shows the client's address as the title of each record.
 
    ```
    ThisItem.'Client Address'
@@ -216,7 +290,9 @@ In this task, you'll change what the gallery and form display, test the app by a
 
    > **Hint:** You can also select the title of the first record in the gallery on the canvas to select **Title1**.
 
-1. In **RecordsGallery1**, select **Subtitle1 (1)**, and then set its **Text** property to **ThisItem.'Client Email' (2)**.
+1. In **RecordsGallery1**, select **Subtitle1 (1)**.
+
+1. In the formula bar, replace the formula with the following one **(2)**. It shows the client's email address below the title.
 
    ```
    ThisItem.'Client Email'
@@ -224,11 +300,15 @@ In this task, you'll change what the gallery and form display, test the app by a
 
    ![Screenshot of Power Apps Studio with Subtitle1 and the Client Email formula highlighted](../Media/L1T3S2.png)
 
-1. Select **Body1 (1)**, and then set its **Text** property to show the status **(2)**:
+1. In **RecordsGallery1**, select **Body1**.
 
-   - In the formula bar, delete the existing formula and type **Text(ThisItem.Stat**.
-   - From the suggestion list, select the first entry, **'Status (crxxx_status)'**.
-   - Type **)** to close the formula.
+1. In the formula bar, delete the existing formula, and then type **Text(ThisItem.Stat (1)**. A list of suggestions opens.
+
+1. In the list, select the entry that looks like **'Status (crxxx_status)' (2)**. It's usually the first one.
+
+   ![Screenshot of the formula bar with the start of the formula and the Status suggestion highlighted](../Media/L1T3S3-2.png)
+
+1. Type **)** to close the formula. With **Body1 (1)** selected, the finished formula **(2)** should resemble the following image.
 
    ![Screenshot of Power Apps Studio with Body1 and the Text of Status formula highlighted](../Media/L1T3S3.png)
 
@@ -238,23 +318,31 @@ In this task, you'll change what the gallery and form display, test the app by a
 
    ![Screenshot of a gallery record showing the client address, client email, and status](../Media/L1T3S4.png)
 
-1. In the **Tree view** pane, select **Form1 (1)**. You can find it under **RightContainer1** > **MainContainer1**, or type **Form1** in the **Search** box at the top of the tree. The **Properties** pane shows **Form1 (2)**.
+1. In the **Tree view** pane, select **Form1 (1)**. You can find it under **RightContainer1** > **MainContainer1**, or type **Form1** in the **Search** box at the top of the tree.
+
+1. If the **Properties** pane isn't open, select the **Properties** icon on the toolbar, next to **Editing**. The pane shows **Form1 (2)**.
 
    ![Screenshot of Power Apps Studio with Form1 selected on the canvas and in the Properties pane](../Media/L1T3S5.png)
 
-   > **Note:** If the **Properties** pane isn't visible, select the **Properties** icon on the toolbar.
+1. In the **Properties** pane, select **Edit fields (1)**.
 
-1. In the **Properties** pane, select **Edit fields (1)**. In the **Fields** pane, expand the ID column that Copilot created, for example **Showing Reference ID (2)**. Open the **Control type (3)** drop-down, and then select **View text (4)**.
+1. In the **Fields** pane, expand the ID column that Copilot created, for example **Showing ID** or **Showing Reference ID (2)**.
+
+1. Open the **Control type (3)** drop-down.
+
+1. Select **View text (4)**.
 
    ![Screenshot of the Fields pane with Edit fields, the ID field, Control type, and View text highlighted](../Media/L1T3S6.png)
 
-   > **Note:** The ID field is now read-only in the form. Close the **Fields** pane when you're done.
+   > **Note:** The ID field is now read-only in the form, which means that people can see it but not change it.
+
+1. Select the **X** to close the **Fields** pane.
 
 1. To test the app, select the **Play** icon in the upper-right part of the toolbar.
 
    ![Screenshot of the Power Apps Studio toolbar with the Play icon highlighted](../Media/L1T3S7.png)
 
-1. In the app preview, select **+ New** above the list of showings.
+1. In the app preview, above the list of showings, select the **+** icon next to **New**. Select the icon itself, because selecting the word **New** doesn't open the form.
 
    ![Screenshot of the app preview with the New button highlighted](../Media/L1T3S8.png)
 
@@ -267,13 +355,15 @@ In this task, you'll change what the gallery and form display, test the app by a
    - **Is Confirmed:** True
    - **Price:** 525000
    - **Property Address:** 1450 Lakeview Drive, Portland, OR 97205
-   - **Showing Date:** Any future date and time
+   - **Showing Date:** Select the calendar icon, select any future date, and then select **Ok**. You can leave the time as it is
    - **Showing Name:** Show K
    - **Status:** Scheduled
 
      ![Screenshot of the new showing form with the sample values entered](../Media/L1T3S9.png)
 
-   > **Note:** The ID field is read-only, so you don't enter a value for it.
+   > **Note:** The ID field is read-only, so you don't enter a value for it. **Status** shows a number until you select an option from the list, which is expected.
+
+   > **Note:** Don't press **Esc** while you fill in the form, because it closes the app preview. If that happens, select **Play** again. Your values are still there.
 
 1. Select the **check mark** in the upper-right corner of the form to save the record.
 
@@ -295,17 +385,25 @@ In this task, you'll change what the gallery and form display, test the app by a
 
    ![Screenshot of the Power Apps Studio toolbar with the Save icon highlighted](../Media/L1T3S14.png)
 
-1. In the **Save as** dialog, enter **Real Estate Showings (1)** as the name, and then select **Save (2)**.
+1. In the **Save as** dialog, replace the suggested name with **Real Estate Showings (1)**.
+
+1. Select **Save (2)**, and then wait until the message **All changes are saved** appears.
 
    ![Screenshot of the Save as dialog with the app name and Save highlighted](../Media/L1T3S15.png)
 
-1. When the app is saved, select **Back (1)** in the upper-left corner, and then in the **Leave the app?** dialog, select **Leave (2)**.
+1. In the upper-left corner, select **Back (1)**.
+
+1. In the **Leave the app?** dialog, select **Leave (2)**.
 
    ![Screenshot of Power Apps Studio with Back and the Leave button highlighted](../Media/L1T3S16.png)
 
-1. If the **Start with data** page opens, select **Cancel**. On the **Apps** page, confirm that **Real Estate Showings** appears under **My apps**.
+1. If the **Start with data** page opens, select **Cancel**.
+
+1. On the **Apps** page, confirm that **Real Estate Showings** appears under **My apps**.
 
    ![Screenshot of the Apps page with the Real Estate Showings app highlighted](../Media/L1T3S17.png)
+
+   > **Note:** If the page shows **No apps yet**, refresh the page. The app can take a moment to appear.
 
 ## Summary
 
