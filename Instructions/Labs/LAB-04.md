@@ -1,67 +1,87 @@
-# Module 4: Create a flow using the cloud flows designer with Copilot (Read Only)
+# Module 4: Explore a cloud flow built from a template (Read Only)
 
-## Lab scenario 
+## Lab scenario
 
-In this exercise, you will create a flow using the cloud flows designer in Microsoft Power Automate with the assistance of Copilot. Begin by accessing Power Automate and selecting the cloud flows designer to start a new flow. Use Copilot to guide you through defining triggers, setting up actions, and configuring conditions for your flow. Copilot will help streamline the process by suggesting best practices and automating repetitive tasks. Once you have set up your flow, test it to ensure it operates as expected. This lab will demonstrate how to leverage Copilot to efficiently build and optimize cloud flows.
+In this module, you'll follow a guided tour of a ready-made cloud flow in Microsoft Power Automate. The flow comes from a **template**, which is a flow that someone has already designed and that others can reuse. This one posts a message to Microsoft Teams when an email that contains a certain word arrives in Outlook. You'll see where to find templates, what each step of the flow does, and how you could change the flow later. This helps you recognize the same building blocks that you used in Module 2: a trigger, a condition, and an action.
+
+> **Important:** This module is **Read Only**. Read the text and look at the screenshots. You don't need to sign in, select anything, or create a flow. The flow in this module posts to Microsoft Teams, and the lab account doesn't include a Teams license.
 
 ## Lab objectives
 
-In this lab, you will perform the following:
+In this module, you will learn about the following:
 
-- Task 01: Create a Flow
-- Task 02: Edit a flow using the designer with copilot capabilities
+- Task 1: How to find a template
+- Task 2: What each step of the flow does
+- Task 3: How a flow from a template is changed, saved, and tested
 
-## Task 01: Create a Flow
+### Task 1: How to find a template (Read Only)
 
-In this task, you'll create a new flow in Power Automate to automate a specific process. You'll define the trigger that initiates the flow, set up the actions to be performed, and configure any necessary conditions. This process will help streamline repetitive tasks and improve efficiency by automating workflows.
+This task shows where templates are listed in Power Automate and what you see before you use one.
 
-1. Sign in to **https://make.powerautomate.com**.
-   
-2. Start to **describe your automation scenario (1)** and select **Send me a message on Teams when I receive an email (2)**. 
+1. Power Automate lists its ready-made flows on the **Templates (1)** page. The search box **(2)** finds templates by name. In this example, the search text is **Post message to Microsoft Teams when an email arrives**.
 
-      ![screenshot of the prompt ](../Media/04/L4T1S2-0603.png)
-   
-3. To accept the flow that Copilot created for you, select **Keep it and continue**.
+1. Each result is shown as a card **(3)**. The icons show the services that the flow uses, here Office 365 Outlook and Microsoft Teams. The word **Automated** means that the flow starts by itself when something happens.
 
-      ![screenshot of the prompt ](../Media/04/L4T1S3-0603.png)
-   
-4. Review your connected apps and services, and then select **Create flow** to create the flow.
+   ![Screenshot of the Templates page with Templates, the search box and the template card highlighted](../Media/L4T1S1.png)
 
-      ![screenshot of the prompt ](../Media/04/L4T1S4-0603.png)
-   
-5. When your flow is complete, select **Save** to save the flow.
+1. Selecting a card opens the template's page. The description **(1)** explains what the flow does: it checks the text of each new email, and posts a message to Teams if the text matches a condition.
 
-      ![screenshot of the prompt ](../Media/04/L4T1S5-0603.png)
-   
-6. Once your flow is saved, we recommend that you test it. Do this by selecting **Test** in the upper-right corner.
-   
-## Task 02: Edit a flow using the designer with copilot capabilities
+1. The **This flow will connect to** section **(2)** lists the connections that the flow needs. A **connection** lets the flow use a service with your account. A green check mark means that the connection is ready, and **Sign in** means that it still has to be created.
 
-In this task, you'll edit an existing flow using the designer with Copilot capabilities in Power Automate. You'll access the flow in the designer, make modifications to triggers, actions, and conditions, and use Copilot's suggestions to optimize and refine the flow. This will enhance the flow’s functionality and ensure it meets your needs effectively.
+1. When all connections are ready, **Continue (3)** opens the flow in the designer.
 
-1. Sign in to **Power Automate**.
-   
-2. On the left navigation pane, select **My flows**.
-   
-3. Find your flow, select the **vertical ellipses (⋮) (1)**, and then select **Edit (2)**.
-      
-      ![screenshot of the prompt ](../Media/04/L2T1S3-0603.png)
+   ![Screenshot of the template page with the description, the connections and Continue highlighted](../Media/L4T1S2.png)
 
-      >**Note**: Your flow opens with the Copilot pane on the side. You can now edit your flow by using the cloud flows designer with copilot capabilities. Try typing the following prompts.
+### Task 2: What each step of the flow does (Read Only)
 
-      > Delete action X.
+This task explains the flow in the designer, from top to bottom.
 
-      > I want to send an email at the end of the flow with subject equal to the SharePoint file name.
+1. The flow has three parts:
 
-      > Instead of email, I want to post a message on the Teams channel.
+   - **When a new email arrives (V3) (1):** The trigger, which is the event that starts the flow.
+   - **Condition (2):** A check that decides which branch runs, **True** or **False**.
+   - **Post message in a chat or channel (3):** The action that posts to Teams. It's in the **True** branch, so it runs only when the condition is met.
 
-      > Check if each of the SharePoint items being returned has a title that equals 'USB', and if so, send an email.
+   The **False** branch shows **0 Actions**, so nothing happens when the condition isn't met.
 
-## Summary 
-In this lab, you have accomplished the following:
+   ![Screenshot of the flow in the designer with the trigger, the condition and the Teams action highlighted](../Media/L4T2S1.png)
 
-- You have created a new flow in Power Automate to automate a specific process by setting up triggers and actions.
-- You have edited the flow using the designer with Copilot capabilities, making enhancements and refinements based on Copilot's suggestions.
+1. The trigger settings decide which emails start the flow. In this template, **Folder** is **Inbox**, **Importance** is **Any**, and **Only with Attachments** is **No**, so every new email in the Inbox starts the flow.
 
-### Congratulations! you have successfully completed this lab, please click on **Next** to continue with the next lab.
+   ![Screenshot of the trigger parameters with the attachment, importance and folder settings highlighted](../Media/L4T2S2.png)
 
+1. The condition compares two values. Here, it checks whether the **Body** of the email **contains** the word **Test**. **Body** is **dynamic content**, which means that its value comes from the email that started the flow.
+
+   ![Screenshot of the condition with the Body contains Test row highlighted](../Media/L4T2S3.png)
+
+1. The Teams action has three groups of settings:
+
+   - **Post as** and **Post in (1):** Who posts the message, and whether it goes to a channel or a chat. Here, the **Flow bot** posts in a **Channel**.
+   - **Team** and **Channel (2):** Where the message is posted. The template contains the IDs of its author's team and channel, so anyone who uses it must select their own.
+   - **Message (3):** The text of the message. **Body Preview** is dynamic content that adds the first part of the email.
+
+   ![Screenshot of the Teams action parameters with the post settings, the team and channel, and the message highlighted](../Media/L4T2S4.png)
+
+### Task 3: How a flow from a template is changed, saved, and tested (Read Only)
+
+This task explains what you would do next if you used this template in your own organization.
+
+1. To add a step, you select a **+** icon **(1)** where the step should go. The **Add an action** pane opens, and the search box **(2)** finds an action by name. For example, searching for **Send an email (V2)** would let the flow also send an email.
+
+   ![Screenshot of the Add an action pane with the plus icon and the search box highlighted](../Media/L4T3S1.png)
+
+1. To change when the message is posted, you would edit the condition. For example, replacing **Test** with **Showing request** would post only the emails that mention a showing request.
+
+1. To keep the flow, you would select **Save** on the toolbar. The flow then appears on the **My flows** page, where you can open it and edit it later.
+
+1. To check the flow, you would select **Test**, choose **Manually**, and send yourself an email that contains the word in the condition. A green check mark on each step shows that it worked. This is the same way that you tested your flow in Module 2.
+
+## Summary
+
+In this module, you have learned the following:
+
+- How to find a template in Power Automate and check which connections it needs.
+- What the trigger, the condition, and the Teams action in the flow do.
+- How a flow from a template can be changed, saved, and tested.
+
+### Congratulations! You have successfully completed this module. Click **Next** to continue to the next lab.

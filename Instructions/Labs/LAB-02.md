@@ -1,19 +1,19 @@
-# Module 2: Create an approval flow with Copilot in Power Automate
+# Module 2: Create an approval flow in Power Automate
 
 ## Lab Scenario
 
-In this exercise, you'll automate the approval of real estate showing requests. When an agent adds a showing to the **RealEstateShowings** table that you built in Module 1, a flow sends an approval request, records the decision in the **Is Confirmed** column, and emails the client the result. You'll describe the flow to Copilot in Power Automate, review and complete the actions it generates, add email notifications, and then test the flow end to end by adding a showing in the Real Estate Showings app and approving the request in Outlook.
+In this exercise, you'll automate the approval of real estate showing requests. When an agent adds a showing to the **RealEstateShowings** table that you built in Module 1, a flow sends an approval request, records the decision in the **Is Confirmed** column, and emails the client the result. You'll build the flow step by step in the Power Automate designer, add email notifications, and then test the flow end to end by adding a showing in the Real Estate Showings app and approving the request in Outlook.
 
 ## Lab objectives
 
 In this lab, you will complete the following tasks:
 
-- Task 1: Create an approval flow with Copilot
+- Task 1: Create an approval flow
 - Task 2: Add email notifications and test the flow
 
-### Task 1: Create an approval flow with Copilot
+### Task 1: Create an approval flow
 
-In this task, you'll describe an approval flow to Copilot, and then complete the trigger, the approval, the condition, and the actions that update the row.
+In this task, you'll start with a blank flow, and then add a trigger, an approval, a condition, and the actions that update the row. A **flow** is a set of automated steps. A **trigger** is the event that starts the flow, and an **action** is a step that the flow performs.
 
 1. Open a new browser tab and navigate to Power Automate by copying and pasting the following link:
 
@@ -26,57 +26,71 @@ In this task, you'll describe an approval flow to Copilot, and then complete the
    > - **Email/Username:** <inject key="AzureAdUserEmail" enableCopy="true"/>
    > - **Temporary Access Pass:** <inject key="AzureAdUserPassword" enableCopy="true"/>
 
-1. Power Automate opens in the default environment. In the upper-right corner, select **Environments (1)**, and then under **Build flows**, select **Copilot (2)**, the environment that you created in Module 1.
+1. Power Automate opens in the default environment. In the upper-right corner, select **Environments (1)**.
+
+1. Under **Build flows**, select **Copilot (2)**, the environment that you created in Module 1.
 
    ![Screenshot of the Select environment pane with the Environments button and the Copilot environment highlighted](../Media/L2T1S1.png)
 
-1. On the Home page, select **Create with Copilot**.
+1. On the Home page, select **Create from blank**.
 
-   ![Screenshot of the Power Automate Home page with the Create with Copilot card highlighted](../Media/L2T1S2.png)
-
-1. On the **Describe it to design it** page, enter the following prompt **(1)**, and then select the **Send** arrow **(2)**.
-
-   ```
-   When a row is added to the RealEstateShowing table in Dataverse, start and wait for an approval. If approved, update the same row and set Is Confirmed to Yes. If rejected, update the same row and set Is Confirmed to No.
-   ```
-
-   ![Screenshot of the Describe it to design it page with the prompt and the Send arrow highlighted](../Media/L2T1S3.png)
-
-1. Copilot shows a suggested flow with a Dataverse trigger, a **Start and wait for an approval** action, and a **Condition** with an **Upsert a row** action in each branch. Review the outline, and then select **Keep it and continue**.
-
-   ![Screenshot of the suggested flow with the Keep it and continue button highlighted](../Media/L2T1S4.png)
-
-   > **Note:** Copilot might suggest a slightly different flow. If the outline doesn't match, select the **Regenerate** icon next to **Keep it and continue**, or rephrase the prompt.
-
-1. On the **Make sure everything's ready** page, confirm that **Microsoft Dataverse** and **Standard approvals** show a green check mark **(1)**, and then select **Create flow (2)**.
-
-   ![Screenshot of the connections list with the green check marks and the Create flow button highlighted](../Media/L2T1S5.png)
-
-1. The designer opens with your flow on the canvas and the **Copilot** pane on the right. The **Start and wait for an approval** action shows **Invalid parameters**, which you'll fix in the next steps.
-
-   ![Screenshot of the flow designer with the generated flow highlighted](../Media/L2T1S6.png)
+   ![Screenshot of the Power Automate Home page with the Create from blank card highlighted](../Media/L2T1S2.png)
 
    > **Note:** If tips such as **Expand or collapse all actions** or **Drafts and Versioning now available** appear, select **Got it** or **Maybe later** to close them.
 
-1. Select the **When a row is added, modified or deleted** trigger and set the following parameters:
+1. The designer opens with an empty flow. Select **Add a trigger**.
 
-   - **Change type:** Select **Added**.
-   - **Table name:** Copilot entered **RealEstateShowing**, which Dataverse doesn't recognize. Select the **X** to clear it, enter **RealEstate** in the box, and then select **RealEstateShowings**.
-   - **Scope:** Copilot might enter **4**. Select the **X** to clear it, and then select **Organization**.
+   ![Screenshot of the empty flow designer with Add a trigger highlighted](../Media/L2T1S3.png)
+
+1. In the **Add a trigger** pane, search for **When a row is added, modified or deleted (1)**.
+
+1. Under **Microsoft Dataverse**, select **When a row is added, modified or deleted (2)**. This trigger starts the flow when a row in a Dataverse table changes.
+
+   ![Screenshot of the Add a trigger pane with the search box and the Dataverse trigger highlighted](../Media/L2T1S3-2.png)
+
+1. In the **Create connection** pane, enter **Microsoft Dataverse** as the **Connection name (1)**. A **connection** lets the flow use another service with your account.
+
+1. Select **Sign in (2)**. If a **Pick an account** window opens, select your lab account.
+
+   ![Screenshot of the Create connection pane for Microsoft Dataverse with the Connection name and Sign in highlighted](../Media/L2T1S4.png)
+
+   > **Note:** If a message says that the browser blocked the popup window, allow pop-ups for this site, and then select **Sign in** again. Connecting can take up to a minute.
+
+1. Set the following trigger parameters:
+
+   - **Change type:** Select **Added**
+   - **Table name:** Enter **RealEstate**, and then select **RealEstateShowings** from the list
+   - **Scope:** Select **Organization**, so that the flow runs for rows added by anyone
 
      ![Screenshot of the trigger parameters with Change type, Table name and Scope highlighted](../Media/L2T1S7.png)
 
-   > **Note:** The trigger might show the warning **Failed to retrieve dynamic outputs ... Could not find table with name 'RealEstateShowing'** until you select the table from the list.
+1. Select the **<<** icon in the upper-right corner of the pane to collapse it.
 
-1. Select the **Start and wait for an approval** action. Open the **Approval type** list **(1)**, and then select **Approve/Reject - First to respond (2)**. More parameters appear.
+1. On the canvas, select the **+** icon below the trigger. The **Add an action** pane opens.
+
+1. Search for **Start and wait for an approval (1)**.
+
+1. Under **Standard approvals**, select **Start and wait for an approval (2)**. This action sends the request and pauses the flow until someone responds.
+
+   ![Screenshot of the Add an action pane with the search box and Start and wait for an approval highlighted](../Media/L2T1S5.png)
+
+1. In the **Create connection** pane, select **Create new**.
+
+   ![Screenshot of the Create connection pane for Standard approvals with Create new highlighted](../Media/L2T1S5-2.png)
+
+1. Open the **Approval type** list **(1)**.
+
+1. Select **Approve/Reject - First to respond (2)**. More parameters appear.
 
    ![Screenshot of the Approval type list with Approve/Reject - First to respond highlighted](../Media/L2T1S8.png)
 
-1. In **Title**, enter **New Request for Real Estate Showing**. In **Assigned to**, enter **odl_user**, and then select your lab account from the list.
+1. In **Title (1)**, enter **New Request for Real Estate Showing**.
+
+1. In **Assigned to (2)**, enter **odl_user**.
+
+1. Select your lab account **(3)** from the list.
 
    ![Screenshot of the Title and Assigned to parameters with the lab account suggestion highlighted](../Media/L2T1S9.png)
-
-   > **Note:** You can also ask Copilot to set parameters, but in testing it added a note to the action instead of filling in the **Title**, so enter the value yourself.
 
 1. In **Details**, enter the following text. Press **Shift+Enter** to start each new line.
 
@@ -87,7 +101,11 @@ In this task, you'll describe an approval flow to Copilot, and then complete the
    Client Email:
    ```
 
-1. Place the cursor after **Property:** and select the **Insert data from previous step** (lightning) icon **(1)**. In the search box, enter **Property (2)**, and then select **Property Address (3)**.
+1. Place the cursor after **Property:**, and then select the lightning icon **(1)**. It opens the list of **dynamic content**, which is data from earlier steps in the flow.
+
+1. In the search box, enter **Property (2)**.
+
+1. Select **Property Address (3)**.
 
    ![Screenshot of the dynamic content list with the lightning icon, the search box and Property Address highlighted](../Media/L2T1S10.png)
 
@@ -97,21 +115,51 @@ In this task, you'll describe an approval flow to Copilot, and then complete the
 
    > **Hint:** You can also type **/** in a parameter to insert dynamic content.
 
-1. Select the **Condition** action. Copilot already set the condition to the approval **Outcome** **is equal to** **Approve**. Confirm the first row matches the image.
+1. Collapse the pane, and then select the **+** icon below **Start and wait for an approval**.
+
+1. Search for **Condition (1)**.
+
+1. Under **Control**, select **Condition (2)**. A condition checks a value and then runs either the **True** branch or the **False** branch.
+
+   ![Screenshot of the Add an action pane with the search box and Condition highlighted](../Media/L2T1S12-2.png)
+
+1. Select the first **Choose a value** box, and then select the lightning icon **(1)**.
+
+1. In the search box, enter **Outcome (2)**.
+
+1. Under **Start and wait for an approval**, select **Outcome (3)**.
+
+   ![Screenshot of the dynamic content list with the lightning icon, the search box and Outcome highlighted](../Media/L2T1S12-3.png)
+
+1. Keep **is equal to** as the operator. In the second **Choose a value** box, enter **Approve**. Confirm that the first row matches the image.
 
    ![Screenshot of the Condition parameters with the Outcome is equal to Approve row highlighted](../Media/L2T1S12.png)
 
-   > **Note:** If Copilot also added an empty second row, you can leave it. The designer ignores empty rows when you save.
+   > **Note:** The designer adds an empty second row. You can leave it, because empty rows are ignored when you save.
 
-1. On the canvas, under **True**, select the **Upsert a row** action. Like the trigger, it shows an error because the table name is wrong.
+1. Collapse the pane. On the canvas, under **True**, select the **+** icon **(1)**. You'll use the **+** icon under **False (2)** later in this task.
 
-   ![Screenshot of the canvas with the Upsert a row action and its error highlighted](../Media/L2T1S13.png)
+   ![Screenshot of the canvas with the plus icons in the True and False branches highlighted](../Media/L2T1S13.png)
 
-1. In **Table name**, select the **X** to clear the value, enter **RealEstate**, and then select **RealEstateShowings (1)**. If **Row ID (2)** already shows a **body/PrimaryKeyValue** token, select its **X** to remove it. Select the **Row ID** box, select the lightning icon, enter **RealEstateShowing** in the search box, and then select **RealEstateShowing (3)**, the unique identifier of the row.
+1. Search for **Upsert a row (1)**.
+
+1. Under **Microsoft Dataverse**, select **Upsert a row (2)**. **Upsert** means that the action updates the row if it exists and adds it if it doesn't.
+
+   ![Screenshot of the Add an action pane with the search box and Upsert a row highlighted](../Media/L2T1S13-2.png)
+
+1. In **Table name (1)**, enter **RealEstate**, and then select **RealEstateShowings** from the list.
+
+1. Select the **Row ID (2)** box, and then select the lightning icon.
+
+1. In the search box, enter **RealEstateShowing**, and then select **RealEstateShowing (3)**, the unique identifier of the row.
 
    ![Screenshot of the Upsert a row parameters with Table name, Row ID and the RealEstateShowing identifier highlighted](../Media/L2T1S14.png)
 
-1. Open the **Advanced parameters (1)** list, and then select **Is Confirmed (2)**. Press **Esc** to close the list.
+   > **Note:** Leave **Agent Email**, **Property Address**, and **Showing Date** empty. The flow changes only the columns that you fill in, so the existing values stay the same.
+
+1. Open the **Advanced parameters (1)** list.
+
+1. Select **Is Confirmed (2)**, and then press **Esc** to close the list.
 
    ![Screenshot of the Advanced parameters list with Is Confirmed selected](../Media/L2T1S15.png)
 
@@ -119,27 +167,45 @@ In this task, you'll describe an approval flow to Copilot, and then complete the
 
    ![Screenshot of the Upsert a row parameters with Is Confirmed set to Yes](../Media/L2T1S16.png)
 
-1. Under **False**, select **Upsert a row 2 (1)**. Repeat the previous three steps, but in **Is Confirmed**, select **No (2)**.
+1. Collapse the pane. On the canvas, under **False**, select the **+** icon, and add another **Upsert a row** action. The designer names it **Upsert a row 1 (1)**.
 
-   ![Screenshot of the Upsert a row 2 action with Is Confirmed set to No](../Media/L2T1S17.png)
+1. Set **Table name** and **Row ID** in the same way as in the first **Upsert a row** action.
+
+1. Add the **Is Confirmed** parameter, and then select **No (2)**.
+
+   ![Screenshot of the Upsert a row 1 action with Is Confirmed set to No](../Media/L2T1S17.png)
+
+1. Collapse the pane. Your flow should resemble the following image.
+
+   ![Screenshot of the completed flow with the trigger, approval, condition and an Upsert a row action in each branch](../Media/L2T1S6.png)
 
 ### Task 2: Add email notifications and test the flow
 
 In this task, you'll add an email to each branch of the condition, save and test the flow, and then submit and approve a showing request.
 
-1. On the canvas, under the **True** branch, select the **+** icon below **Upsert a row**. In the **Add an action** pane, search for **Send an email (V2)**, and then under **Office 365 Outlook**, select **Send an email (V2)**.
+1. On the canvas, under the **True** branch, select the **+** icon below **Upsert a row**.
+
+1. In the **Add an action** pane, search for **Send an email (V2) (1)**.
+
+1. Under **Office 365 Outlook**, select **Send an email (V2) (2)**.
 
    ![Screenshot of the Add an action pane with the search box and Send an email (V2) highlighted](../Media/L2T2S1.png)
 
-1. In the **Create connection** pane, enter **Office 365 Outlook** as the **Connection name (1)**, and then select **Sign in (2)**. If a **Pick an account** window opens, select your lab account.
+1. In the **Create connection** pane, enter **Office 365 Outlook** as the **Connection name (1)**.
+
+1. Select **Sign in (2)**. If a **Pick an account** window opens, select your lab account.
 
    ![Screenshot of the Create connection pane with the Connection name and Sign in highlighted](../Media/L2T2S2.png)
 
-1. The **To** box searches people in your organization. To use a column value instead, select the **Settings** (gear) icon above **To**, and then select **Use dynamic content**.
+1. The **To** box searches people in your organization. To use a column value instead, select the **Settings** (gear) icon **(1)** above **To**.
+
+1. Select **Use dynamic content (2)**.
 
    ![Screenshot of the To settings menu with Use dynamic content highlighted](../Media/L2T2S3.png)
 
-1. Select the **To** box, and then select the lightning icon **(1)**. Search for **Client Email**, and then under **When a row is added, modified or deleted**, select **Client Email (2)**.
+1. Select the **To** box, and then select the lightning icon **(1)**.
+
+1. Search for **Client Email**, and then under **When a row is added, modified or deleted**, select **Client Email (2)**.
 
    ![Screenshot of the dynamic content list with Client Email under the trigger highlighted](../Media/L2T2S4.png)
 
@@ -151,7 +217,22 @@ In this task, you'll add an email to each branch of the condition, save and test
    Your request for a real estate showing has been approved
    ```
 
-1. In **Body (1)**, enter **Good day - Your request for a real estate showing has been approved. Please see below for details.**, and then add the following lines, each with the matching dynamic content from the trigger: **Property:** with **Property Address**, **Client:** with **Client Full Name**, and **Client Email:** with **Client Email**. On a new line, add **Response summary (2)** from the **Start and wait for an approval** action.
+1. In **Body (1)**, enter the following text. Press **Enter** to start each new line.
+
+   ```
+   Good day - Your request for a real estate showing has been approved. Please see below for details.
+   Property:
+   Client:
+   Client Email:
+   ```
+
+1. Use the lightning icon to add the matching dynamic content from the trigger at the end of each line:
+
+   - After **Property:**, add **Property Address**
+   - After **Client:**, add **Client Full Name**
+   - After **Client Email:**, add **Client Email**
+
+1. On a new line, add **Response summary (2)** from the **Start and wait for an approval** action. It lists who responded, when, and what they decided.
 
    ![Screenshot of the Body editor with the tokens and Response summary highlighted](../Media/L2T2S5.png)
 
@@ -159,7 +240,9 @@ In this task, you'll add an email to each branch of the condition, save and test
 
    ![Screenshot of the completed Send an email (V2) action for the approved branch](../Media/L2T2S6.png)
 
-1. Under the **False** branch, select the **+** icon below **Upsert a row 2**, and add another **Send an email (V2)** action. In the **Change connection** pane, select the **Office 365 Outlook** connection that you created.
+1. Under the **False** branch, select the **+** icon below **Upsert a row 1**, and add another **Send an email (V2)** action.
+
+1. In the **Change connection** pane, select the **Office 365 Outlook** connection that you created.
 
    ![Screenshot of the Change connection pane with the existing Office 365 Outlook connection highlighted](../Media/L2T2S7.png)
 
@@ -170,15 +253,17 @@ In this task, you'll add an email to each branch of the condition, save and test
 
      ![Screenshot of the completed Send an email (V2) 1 action for the rejected branch](../Media/L2T2S8.png)
 
-1. Select the flow name in the upper-left corner, and rename the flow to **Request Approval for Real Estate Showing**.
+1. In the upper-left corner, select **Untitled flow**, and rename the flow to **Request Approval for Real Estate Showing (1)**.
 
-   ![Screenshot of the flow name box with the new name highlighted](../Media/L2T2S9.png)
+1. Select **Save (2)**. When the flow is saved, the message **Your flow is ready to go. We recommend you test it. (3)** appears. The first save can take up to a minute.
 
-1. Select **Save**. When the flow is saved, the message **Your flow is ready to go. We recommend you test it.** appears.
+   ![Screenshot of the designer with the flow name, Save and the confirmation message highlighted](../Media/L2T2S10.png)
 
-   ![Screenshot of the designer with Save and the confirmation message highlighted](../Media/L2T2S10.png)
+1. On the toolbar, select **Test**.
 
-1. Select **Test**. In the **Test Flow** pane, select **Manually (1)**, and then select **Test (2)**.
+1. In the **Test Flow** pane, select **Manually (1)**.
+
+1. Select **Test (2)**.
 
    ![Screenshot of the Test Flow pane with Manually and Test highlighted](../Media/L2T2S11.png)
 
@@ -186,17 +271,23 @@ In this task, you'll add an email to each branch of the condition, save and test
 
    ![Screenshot of the flow waiting for its trigger with the message highlighted](../Media/L2T2S12.png)
 
-1. Open a new browser tab and navigate to Power Apps by copying and pasting the following link. Make sure the **Copilot** environment is selected, and then select **Apps**.
+1. Open a new browser tab and navigate to Power Apps by copying and pasting the following link:
 
    ```
    https://make.powerapps.com
    ```
 
-1. Next to **Real Estate Showings**, select **More commands (...) (1)**, and then select **Play (2)**. The app opens in a new tab. If a **Pick an account** page appears, select your lab account.
+1. Make sure that the **Copilot** environment is selected, and then select **Apps**.
+
+1. Next to **Real Estate Showings**, select **More commands (...) (1)**.
+
+1. Select **Play (2)**. The app opens in a new tab. If a **Pick an account** page appears, select your lab account.
 
    ![Screenshot of the Apps page with More commands and Play highlighted](../Media/L2T2S13.png)
 
-1. In the app, select **+ New** and enter the following values:
+1. In the app, select the **+** icon next to **New**. Select the icon itself, because selecting the word **New** doesn't open the form.
+
+1. Enter the following values **(1)**:
 
    - **Agent Email:** agent12@example.com
    - **Client Address:** 210 Pine Road, Portland, OR 97204
@@ -204,11 +295,13 @@ In this task, you'll add an email to each branch of the condition, save and test
    - **Client Full Name:** Jordan Lee
    - **Price:** 610000
    - **Property Address:** 789 Chestnut Street, Portland, OR 97209
-   - **Showing Date:** Any future date and time
+   - **Showing Date:** Select the calendar icon, select any future date, and then select **Ok**
    - **Showing Name:** Show L
    - **Status:** Scheduled
 
-   Leave **Is Confirmed** empty, because the flow sets it. When you're done **(1)**, select the check mark **(2)** to save the record.
+   Leave **Is Confirmed** empty, because the flow sets it.
+
+1. Select the check mark **(2)** to save the record.
 
    ![Screenshot of the new record form with the completed fields and the check mark highlighted](../Media/L2T2S14.png)
 
@@ -226,11 +319,15 @@ In this task, you'll add an email to each branch of the condition, save and test
 
    > **Note:** If a **Your privacy matters** message appears, select **Continue**.
 
-1. Open the **New Request for Real Estate Showing** email from **Microsoft Power Automate (1)**, review the details, and then select **Approve (2)**.
+1. Open the **New Request for Real Estate Showing** email from **Microsoft Power Automate (1)**, and review the details.
+
+1. Select **Approve (2)**.
 
    ![Screenshot of the approval email with the email and the Approve button highlighted](../Media/L2T2S16.png)
 
-1. Enter a comment **(1)**, for example **Approved. The agent will confirm the time with the client.**, and then select **Submit (2)**.
+1. Enter a comment **(1)**, for example **Approved. The agent will confirm the time with the client.**
+
+1. Select **Submit (2)**.
 
    ![Screenshot of the approval email with the Comments box and Submit highlighted](../Media/L2T2S17.png)
 
@@ -242,15 +339,21 @@ In this task, you'll add an email to each branch of the condition, save and test
 
    ![Screenshot of the approved notification email with its body highlighted](../Media/L2T2S19.png)
 
-1. Switch to the Power Automate tab. The message **Your flow ran successfully.** appears, and the **True** branch actions show green check marks.
+1. Switch to the Power Automate tab. The message **Your flow ran successfully. (1)** appears, and the **True** branch **(2)** actions show green check marks. The **False** branch is skipped, because you approved the request.
 
    ![Screenshot of the completed flow run with the success message and the True branch highlighted](../Media/L2T2S20.png)
 
-1. Select **Back**. If the **Your flow is ready to go** dialog appears, select **Got it**. In **28-day run history**, confirm that the run shows **Succeeded**.
+1. Select **Back**. If the **Your flow is ready to go** dialog appears, select **Got it**.
+
+1. In **28-day run history**, confirm that the run shows **Succeeded**.
 
    ![Screenshot of the flow details page with the Succeeded run highlighted](../Media/L2T2S21.png)
 
-1. Switch to the Real Estate Showings app tab and refresh the page. Select the **Show L** record and confirm that **Is Confirmed** is now **True**, which the flow set after the approval.
+1. Switch to the Real Estate Showings app tab and refresh the page.
+
+1. In the list, select the showing with your lab email address, which is **Show L**. Two showings have the same client address, so use the email address to tell them apart.
+
+1. Confirm that **Is Confirmed** is now **True**, which the flow set after the approval.
 
    ![Screenshot of the Show L record with Is Confirmed set to True highlighted](../Media/L2T2S22.png)
 
@@ -258,7 +361,7 @@ In this task, you'll add an email to each branch of the condition, save and test
 
 In this lab, you have accomplished the following:
 
-- Described an approval flow to Copilot in Power Automate and completed the trigger, approval, condition, and update actions it generated.
+- Built an approval flow in Power Automate with a Dataverse trigger, an approval, a condition, and actions that update the row.
 - Added email notifications for approved and rejected requests and tested the flow from the Real Estate Showings app.
 - Approved a request in Outlook and confirmed that the flow updated the record and notified the client.
 
